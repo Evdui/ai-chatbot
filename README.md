@@ -14,7 +14,7 @@ This is the starter repository for Challenge 1.12. The structure is set up. Your
 | frontend/style.css | ✅ Ready | Dark chat UI. No changes needed. |
 | backend/.env.example | ✅ Ready | Placeholder environment variables for local setup. |
 
-## What You Need to Add
+## Completed Implementation
 
 ### 1. Your API keys
 Copy `.env.example` to `.env` inside the `backend/` folder:
