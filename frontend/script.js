@@ -35,6 +35,34 @@ async function sendMessage() {
     messageInput.value = "";
 
     // TODO: Call your backend /chat route here
+    try {
+        const response = await fetch('http://localhost:3000/chat', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                messages: messages
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || 'Failed to get AI response');
+        }
+
+        messages.push({
+            role: "assistant",
+            content: data.reply
+        });
+
+        renderMessage("assistant", data.reply);
+
+    } catch (error) {
+        console.error("Chat error:", error);
+        renderMessage("assistant", "Sorry, something went wrong.");
+    }
     // Send the full `messages` array — not just the latest message
     // Hint: fetch('http://localhost:3000/chat', { method: 'POST', ... })
     // On response: add { role: 'assistant', content: reply } to messages

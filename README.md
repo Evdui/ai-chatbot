@@ -8,11 +8,11 @@ This is the starter repository for Challenge 1.12. The structure is set up. Your
 
 | File | Status | What it does |
 |---|---|---|
-| backend/server.js | ⚠️ Incomplete | Express server. /chat route is empty. Fill it. |
+| backend/server.js | ✅ Complete | Express server with `/chat` route connected to OpenRouter. |
 | frontend/index.html | ✅ Ready | Chat UI. Input, send button, display area all wired. |
-| frontend/script.js | ⚠️ Incomplete | sendMessage() exists. Fetch call is missing. Add it. |
+| frontend/script.js | ✅ Complete | Sends the full conversation history to the backend and displays AI responses. |
 | frontend/style.css | ✅ Ready | Dark chat UI. No changes needed. |
-| backend/.env.example | ✅ Ready | Copy to .env and add your keys. |
+| backend/.env.example | ✅ Ready | Placeholder environment variables for local setup. |
 
 ## What You Need to Add
 
@@ -55,6 +55,16 @@ User → Frontend (index.html) → Your Backend (/chat) → OpenRouter API
 
 **OpenRouter (primary):** openrouter.ai → API Keys → Create Key  
 **Gemini (fallback, free):** aistudio.google.com → Get API Key
+
+## API and Model
+
+**API:** OpenRouter
+**Model:** `openai/gpt-4o-mini`
+
+**Why backend only:** The API request is made from the backend so the OpenRouter API key is never exposed in the frontend JavaScript. If the key were placed in the frontend, anyone could inspect the browser's DevTools or Network tab and steal it.
+
+**Fallback provider:** Google Gemini API. If OpenRouter credits run out, the base URL would be changed to `https://generativelanguage.googleapis.com/v1beta/openai/` and the model name would be changed to a Gemini model such as `gemini-1.5-flash`.
+
 
 ## Deployment
 
