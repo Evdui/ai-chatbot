@@ -34,9 +34,8 @@ async function sendMessage() {
     // 3. Clear input
     messageInput.value = "";
 
-    // TODO: Call your backend /chat route here
     try {
-        const response = await fetch('http://localhost:3000/chat', {
+        const response = await fetch('https://project-engineering-mfhz.onrender.com/chat', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -64,7 +63,6 @@ async function sendMessage() {
         renderMessage("assistant", "Sorry, something went wrong.");
     }
     // Send the full `messages` array — not just the latest message
-    // Hint: fetch('http://localhost:3000/chat', { method: 'POST', ... })
     // On response: add { role: 'assistant', content: reply } to messages
     // Render the assistant bubble in chatDisplay
 }
