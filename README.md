@@ -74,8 +74,8 @@ User → Frontend (index.html) → Your Backend (/chat) → OpenRouter API
 
 ## Live Deployment
 
-**Frontend URL:** <!-- Add after deploying -->  
-**Backend URL:** <!-- Add after deploying -->
+**Frontend URL:** https://astonishing-dusk-5076dd.netlify.app
+**Backend URL:** https://project-engineering-mfhz.onrender.com
 
 ## What to Submit
 
